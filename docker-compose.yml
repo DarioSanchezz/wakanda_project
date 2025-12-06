@@ -1,0 +1,11 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # Servicio de Descubrimiento (Service Registry)
+  consul:
+    image: consul:1.15
+    container_name: wakanda_consul
+    ports:
+      - "8500:8500" # Interfaz Web y API
+    command: "agent -dev -ui -node=server-1 -client=0.0.0.0"

@@ -1,0 +1,27 @@
+# --- macOS (Archivos de sistema) ---
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# --- PyCharm (Configuraciones del IDE) ---
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# --- Python (Archivos compilados y caché) ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Entornos Virtuales ---
+venv/
+.venv/
+env/
+.env
+
+# --- Distribución y logs ---
+build/
+dist/
+*.egg-info/
+*.log
