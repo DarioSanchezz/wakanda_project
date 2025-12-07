@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'wakanda_services'
+    metrics_path: '/metrics'
+    static_configs:
+      # Como estamos en Docker, usamos los nombres de los servicios definidos en docker-compose
+      - targets: ['gateway:8000', 'trafico:5001', 'energia:5002', 'agua:5003', 'residuos:5004', 'seguridad:5005']

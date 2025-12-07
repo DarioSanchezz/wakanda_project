@@ -1,11 +1,100 @@
-# docker-compose.yml
 version: '3.8'
 
 services:
-  # Servicio de Descubrimiento (Service Registry)
+  # --- INFRAESTRUCTURA ---
+  
+  # 1. Service Registry (Consul)
   consul:
     image: consul:1.15
     container_name: wakanda_consul
     ports:
-      - "8500:8500" # Interfaz Web y API
+      - "8500:8500"
     command: "agent -dev -ui -node=server-1 -client=0.0.0.0"
+
+  # 2. Métricas (Prometheus)
+  prometheus:
+    image: prom/prometheus
+    container_name: wakanda_prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      # Mapeamos un archivo de config (lo crearemos en el siguiente paso)
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+
+  # 3. Dashboards (Grafana)
+  grafana:
+    image: grafana/grafana
+    container_name: wakanda_grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=wakanda
+    depends_on:
+      - prometheus
+
+  # 4. Trazabilidad (Jaeger)
+  jaeger:
+    image: jaegertracing/all-in-one:1.50
+    container_name: wakanda_jaeger
+    ports:
+      - "16686:16686" # UI Web
+      - "4317:4317"   # OTLP gRPC receiver
+
+  # --- MICROSERVICIOS WAKANDA ---
+
+  # Gateway
+  gateway:
+    build: ./api_gateway
+    container_name: wakanda_gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - CONSUL_HOST=consul
+      - DOCKER_ENV=true
+    depends_on:
+      - consul
+
+  # Servicio Tráfico
+  trafico:
+    build: ./traffic_service
+    container_name: wakanda_trafico
+    environment:
+      - CONSUL_HOST=consul
+    depends_on:
+      - consul
+
+  # Servicio Energía
+  energia:
+    build: ./energy_service
+    container_name: wakanda_energia
+    environment:
+      - CONSUL_HOST=consul
+    depends_on:
+      - consul
+
+  # Servicio Agua
+  agua:
+    build: ./water_service
+    container_name: wakanda_agua
+    environment:
+      - CONSUL_HOST=consul
+    depends_on:
+      - consul
+
+  # Servicio Residuos
+  residuos:
+    build: ./waste_service
+    container_name: wakanda_residuos
+    environment:
+      - CONSUL_HOST=consul
+    depends_on:
+      - consul
+
+  # Servicio Seguridad
+  seguridad:
+    build: ./security_service
+    container_name: wakanda_seguridad
+    environment:
+      - CONSUL_HOST=consul
+    depends_on:
+      - consul
