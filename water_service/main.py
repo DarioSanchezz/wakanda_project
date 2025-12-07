@@ -8,9 +8,7 @@ from consul_client import register_to_consul, deregister_from_consul
 SERVICE_NAME = "gestion_agua"
 SERVICE_PORT = 5003
 
-# Métrica: Presión del agua (Gauge porque sube y baja)
 WATER_PRESSURE = Gauge('water_pressure_bar', 'Presion actual del agua en tuberias')
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -30,7 +28,7 @@ def health_check():
 
 @app.get("/water/pressure")
 def get_water_pressure():
-    # Simulamos presión en bares (normal entre 2 y 5)
+    # Simulamos presión en bares
     pressure = random.uniform(1.5, 6.0)
     WATER_PRESSURE.set(pressure)
 

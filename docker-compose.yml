@@ -3,7 +3,7 @@ version: '3.8'
 services:
   # --- INFRAESTRUCTURA ---
   
-  # 1. Service Registry (Consul)
+  # Service Registry (Consul)
   consul:
     image: consul:1.15
     container_name: wakanda_consul
@@ -11,17 +11,17 @@ services:
       - "8500:8500"
     command: "agent -dev -ui -node=server-1 -client=0.0.0.0"
 
-  # 2. Métricas (Prometheus)
+  # Métricas (Prometheus)
   prometheus:
     image: prom/prometheus
     container_name: wakanda_prometheus
     ports:
       - "9090:9090"
     volumes:
-      # Mapeamos un archivo de config (lo crearemos en el siguiente paso)
+      # Mapeamos un archivo de config
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
 
-  # 3. Dashboards (Grafana)
+  # Dashboards (Grafana)
   grafana:
     image: grafana/grafana
     container_name: wakanda_grafana
@@ -32,7 +32,7 @@ services:
     depends_on:
       - prometheus
 
-  # 4. Trazabilidad (Jaeger)
+  # Trazabilidad (Jaeger)
   jaeger:
     image: jaegertracing/all-in-one:1.50
     container_name: wakanda_jaeger

@@ -15,10 +15,8 @@ def register_to_consul(service_name, service_port, service_id=None):
         service_id = f"{service_name}-{service_port}"
 
     # Intentamos obtener la IP local de mi máquina
-    # Nota: En un despliegue real Docker, esto cambia, pero para desarrollo local funciona.
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
-        # No necesita ser alcanzable realmente, solo para detectar la IP de salida
         s.connect(('8.8.8.8', 80))
         service_ip = s.getsockname()[0]
     except Exception:

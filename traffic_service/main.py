@@ -11,24 +11,24 @@ from consul_client import register_to_consul, deregister_from_consul
 SERVICE_NAME = "gestion_trafico"
 SERVICE_PORT = 5001  # Puerto específico para Tráfico
 
-# --- Ciclo de Vida (Startup/Shutdown) ---
+# --- Ciclo de Vida ---
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # 1. Al iniciar: Registrar en Consul
+    # Al iniciar: Registrar en Consul
     register_to_consul(SERVICE_NAME, SERVICE_PORT)
     yield
-    # 2. Al apagar: Desregistrar
+    # Al apagar: Desregistrar
     deregister_from_consul(f"{SERVICE_NAME}-{SERVICE_PORT}")
 
 # Crear la app
 app = FastAPI(title="Wakanda Traffic Service", lifespan=lifespan)
 
-# --- Métricas Prometheus [cite: 26] ---
+# --- Métricas Prometheus ---
 # Crea un endpoint /metrics automáticamente para Prometheus
 metrics_app = make_asgi_app()
 app.mount("/metrics", metrics_app)
 
-# --- Endpoints de Negocio [cite: 34] ---
+# --- Endpoints de Negocio ---
 
 @app.get("/health")
 def health_check():

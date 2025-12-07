@@ -3,7 +3,7 @@ import requests
 import random
 from concurrent.futures import ThreadPoolExecutor
 
-# La URL de tu Gateway local
+# La URL del Gateway local
 GATEWAY_URL = "http://localhost:8000"
 
 ENDPOINTS = [
@@ -46,5 +46,5 @@ with ThreadPoolExecutor(max_workers=5) as executor:
         # Lanzamos 5 peticiones casi a la vez
         for _ in range(5):
             executor.submit(simulate_user)
-        # Esperamos un poquito para no saturar tu ordenador
+        # Esperamos un poco para no saturar el ordenador
         time.sleep(0.5)

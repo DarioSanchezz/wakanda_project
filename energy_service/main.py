@@ -10,12 +10,12 @@ from consul_client import register_to_consul, deregister_from_consul
 
 # --- Configuración Específica de Energía ---
 SERVICE_NAME = "gestion_energia"
-SERVICE_PORT = 5002  # Nota: Este puerto es diferente al de tráfico (5001)
+SERVICE_PORT = 5002
 
-# --- Métricas de Observabilidad (Punto 26 del documento) ---
-# Gauge: Para valores que suben y bajan (como la carga eléctrica)
+# --- Métricas de Observabilidad ---
+# Para valores que suben y bajan (como la carga eléctrica)
 ENERGY_CONSUMPTION = Gauge('energy_consumption_kwh', 'Consumo actual de la red')
-# Counter: Para contar cosas que siempre suman (como número de reportes recibidos)
+# Para contar cosas que siempre suman (como número de reportes recibidos)
 REPORT_COUNTER = Counter('energy_reports_total', 'Total de reportes de consumo recibidos')
 
 
@@ -36,7 +36,7 @@ metrics_app = make_asgi_app()
 app.mount("/metrics", metrics_app)
 
 
-# --- Endpoints (Puntos 39 y 40 del documento) ---
+# --- Endpoints ---
 
 @app.get("/health")
 def health_check():

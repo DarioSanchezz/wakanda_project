@@ -90,7 +90,7 @@ async def forward_request(service_name: str, path: str, method: str, payload=Non
     """
     Función genérica para reenviar peticiones con Circuit Breaker Manual
     """
-    # 1. Comprobar Circuit Breaker
+    # Comprobar Circuit Breaker
     if breaker.is_open(service_name):
         raise HTTPException(status_code=503,
                             detail=f"El servicio {service_name} no está disponible temporalmente (Circuit Open).")
@@ -98,7 +98,7 @@ async def forward_request(service_name: str, path: str, method: str, payload=Non
     base_url = get_service_url(service_name)
     url = f"{base_url}{path}"
 
-    # print(f"DEBUG: Conectando a {url}") # Descomentar para debug
+    # print(f"DEBUG: Conectando a {url}")
 
     async with httpx.AsyncClient() as client:
         try:
@@ -126,7 +126,7 @@ def index():
     return {"message": "Wakanda API Gateway Activo"}
 
 
-# 1. TRÁFICO
+# TRÁFICO
 @app.get("/traffic/status")
 async def traffic_status():
     return await forward_request("gestion_trafico", "/traffic/status", "GET")
@@ -138,7 +138,7 @@ async def traffic_adjust(request: Request):
     return await forward_request("gestion_trafico", "/traffic/adjust", "POST", payload)
 
 
-# 2. ENERGÍA
+# ENERGÍA
 @app.get("/energy/grid")
 async def energy_grid():
     return await forward_request("gestion_energia", "/energy/grid", "GET")
@@ -150,19 +150,19 @@ async def energy_report(request: Request):
     return await forward_request("gestion_energia", "/energy/report", "POST", payload)
 
 
-# 3. AGUA
+# AGUA
 @app.get("/water/pressure")
 async def water_pressure():
     return await forward_request("gestion_agua", "/water/pressure", "GET")
 
 
-# 4. RESIDUOS
+# RESIDUOS
 @app.get("/waste/containers")
 async def waste_containers():
     return await forward_request("gestion_residuos", "/waste/containers", "GET")
 
 
-# 5. SEGURIDAD
+# SEGURIDAD
 @app.get("/security/events")
 async def security_events():
     return await forward_request("seguridad_vigilancia", "/security/events", "GET")
