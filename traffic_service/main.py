@@ -37,7 +37,7 @@ def health_check():
 
 @app.get("/traffic/status")
 def get_traffic_status():
-    """Estado de intersecciones (flujo, semáforos) [cite: 35]"""
+    """Estado de intersecciones (flujo, semáforos)"""
     # Simulación de datos
     intersections = ["I-10", "I-11", "I-12"]
     return {
@@ -48,7 +48,7 @@ def get_traffic_status():
 
 @app.post("/traffic/adjust")
 def adjust_traffic_light(adjustment: dict):
-    """Solicitar ajuste de tiempos de semáforo [cite: 36]"""
+    """Solicitar ajuste de tiempos de semáforo"""
     return {"status": "accepted", "adjustment": adjustment}
 
 if __name__ == "__main__":
